@@ -1,0 +1,6 @@
+apiVersion: v2
+name: wlse5uhw
+description: Multi-component cloud native two-tier web application (Nginx, Python, HPA, Load Generator) - WLSE5U
+type: application
+version: 1.0.0
+appVersion: "1.0"

@@ -1,0 +1,18 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: python-backend
+  namespace: {{ .Release.Namespace }}
+  labels:
+    app: python-backend
+    app.kubernetes.io/managed-by: {{ .Release.Service }}
+    app.kubernetes.io/instance: {{ .Release.Name }}
+spec:
+  type: {{ .Values.python.service.type }}
+  selector:
+    app: python-backend
+  ports:
+    - name: http
+      port: {{ .Values.python.service.port }}
+      targetPort: {{ .Values.python.service.targetPort }}
+      protocol: TCP

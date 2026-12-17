@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kubernetes Homework - WLSE5U</title>
+</head>
+<body>
+  <h1>Cloud Native Two-Tier Web Application (WLSE5U)</h1>
+  <p>Nginx Reverse Proxy Frontend - Python Flask Backend - Kubernetes HPA &amp; Helm</p>
+
+  <h2>Backend API</h2>
+  <p>
+    <button onclick="callEndpoint('/api/message')">Get Message</button>
+    <button onclick="callEndpoint('/api/info')">Get Backend Info</button>
+  </p>
+  <p>
+    <label for="seconds">Compute seconds (max 15):</label>
+    <input id="seconds" type="number" min="1" max="15" value="3">
+    <button onclick="runCompute()">Run Compute</button>
+  </p>
+
+  <h2>Direct links</h2>
+  <ul>
+    <li><a href="/api/message">/api/message</a></li>
+    <li><a href="/api/info">/api/info</a></li>
+    <li><a href="/api/compute?seconds=3">/api/compute?seconds=3</a></li>
+    <li><a href="/health">/health</a></li>
+  </ul>
+
+  <h2>Response</h2>
+  <p id="status">Ready</p>
+  <pre id="output">Waiting for request...</pre>
+
+  <script>
+    async function callEndpoint(path) {
+      document.getElementById("status").textContent = "GET " + path + " (loading...)";
+      try {
+        const res = await fetch(path, { cache: "no-store" });
+        const data = await res.json();
+        document.getElementById("status").textContent = "GET " + path + " - HTTP " + res.status;
+        document.getElementById("output").textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        document.getElementById("status").textContent = "Error";
+        document.getElementById("output").textContent = err.message;
+      }
+    }
+
+    function runCompute() {
+      const sec = document.getElementById("seconds").value || 3;
+      callEndpoint("/api/compute?seconds=" + encodeURIComponent(sec));
+    }
+  </script>
+</body>
+</html>

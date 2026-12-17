@@ -1,0 +1,14 @@
+# Local task & planning files (never commit)
+AjanlottJegy.pdf
+megval_s_t_si_terv_s_setup.md
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
